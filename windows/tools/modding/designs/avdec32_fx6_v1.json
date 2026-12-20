@@ -1,0 +1,123 @@
+{
+ "design": "avdec32_fx6_v1",
+ "build": "fx6_602",
+ "camera": "ILME-FX6 (FX6), firmware 6.02",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "kind": "avcam_code_data_multipage",
+ "ported_from": "SonyHax/FX6-Open-Gate-Research open-gate-ram/playback_fx6/avdec32_fx6_v1.json",
+ "title": "FX6 6.02 in-camera 3:2 playback (3840x2560 & 1920x1280 routed to 4K pools 0x369/0x488, 10-bit 5/4 EBC, ycCompress=5)",
+ "av_cam_sha256": "56684d830eab1e304868548746d8275188a925f9e4ab9354560180c31b4a93cf",
+ "code_pages": [
+  {
+   "page": "0x1d1000",
+   "sha256": "13fff6dc780b1f7283d3056ddd325b08796acfc5e148722353294c26fbab8e48"
+  },
+  {
+   "page": "0x1fc000",
+   "sha256": "8a7f914e087bbd7afd663d95d91a6326fa66688bc7125de46ea9431643f9e11c"
+  },
+  {
+   "page": "0x1fd000",
+   "sha256": "1e3e1d50772c3e5192bcf5dd061d9a18d04e8da99227888fe8278668633cbcea"
+  },
+  {
+   "page": "0x21b000",
+   "sha256": "d03d4d632f0c5db5b705dd6987f642dddf33b81e13f05a76c0f98cc2270eafd2"
+  },
+  {
+   "page": "0x21c000",
+   "sha256": "3b0593bf77997d610c19821ee4d841031a136846130072ee77a155a64de9c8cd"
+  },
+  {
+   "page": "0x21f000",
+   "sha256": "0fab5372fc512a6021caf4eacfb2b7e0a42bd6185dabc9867912deee63027ef7"
+  },
+  {
+   "page": "0x221000",
+   "sha256": "fba1c9eb1975e56efe52f3a8b78a14251d98260102fde3fd251ab4b5a77b760e"
+  }
+ ],
+ "data_page": "0xb95000",
+ "code_sites": [
+  {
+   "file_off": "0x1fc344",
+   "old": "b58f8052",
+   "new": "958f8052",
+   "note": "alloc1 id 0x47d -> 0x47c (decode pool)"
+  },
+  {
+   "file_off": "0x1fc3e4",
+   "old": "f48f8052",
+   "new": "d48f8052",
+   "note": "alloc2 id 0x47f -> 0x47e (ES pool)"
+  },
+  {
+   "file_off": "0x1fdd88",
+   "old": "e80b1f32",
+   "new": "a8018052",
+   "note": "10-bit OutputFormat 14 (6/4) -> 13 (5/4 EBC = 12.29 MB)"
+  },
+  {
+   "file_off": "0x2211e4",
+   "old": "e00317aa",
+   "new": "17000014",
+   "note": "10-bit PLAY_PROPERTY_NOTIFY b 0x221240 (ycCompress = 5)"
+  },
+  {
+   "file_off": "0x21bed0",
+   "old": "e9525911",
+   "new": "e9025e11",
+   "note": "imola_dec_state extent_info cutoff -> 10,076,161 (0x369)"
+  },
+  {
+   "file_off": "0x21bf94",
+   "old": "e9525911",
+   "new": "e9025e11",
+   "note": "imola_dec_state extent_info log cutoff -> 10,076,161 (0x369)"
+  },
+  {
+   "file_off": "0x21c31c",
+   "old": "4a515911",
+   "new": "4a015e11",
+   "note": "imola_dec_state yc_unit_type helper cutoff -> 10,076,161 (0x369)"
+  },
+  {
+   "file_off": "0x21f800",
+   "old": "09535911",
+   "new": "09035e11",
+   "note": "imola_dec_state yc_unit_type live cutoff -> 10,076,161 (0x369)"
+  },
+  {
+   "file_off": "0x1d1388",
+   "old": "49515911",
+   "new": "49015e11",
+   "note": "vdt_flow_pcie_read_image cutoff -> 10,076,160 (0x488)"
+  }
+ ],
+ "data_sites": [
+  {
+   "file_off": "0xb9514c",
+   "old": "00107008",
+   "new": "0a1ee010",
+   "note": "decode table row 0: 4096x2160 -> 7690x4320"
+  }
+ ],
+ "guards": [
+  {
+   "file_off": "0xb95150",
+   "len": 16,
+   "bytes": "01020000020000000300070801000000"
+  },
+  {
+   "file_off": "0xb95160",
+   "len": 16,
+   "bytes": "00107008010200000200000003000703"
+  },
+  {
+   "file_off": "0xb95170",
+   "len": 16,
+   "bytes": "01000000800740040102000002000000"
+  }
+ ],
+ "note": "0x2211e4 jumps unconditionally to 0x221240 (ycCompress=5) when *(x0+0x48)==1 (10-bit); matches FX3 avdec32_fx3_v1 design."
+}

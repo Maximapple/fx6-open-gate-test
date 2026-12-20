@@ -159,6 +159,25 @@ Every stop prints a reason and "Nothing was sent" or what was sent. Please send 
 - *The newest saved read-only check ... does not say READY*: run `check_readonly.cmd` with this kit first.
 - *a libJit.so is already on the service partition*: an earlier session was cut off. If the file is one of this kit's, the next run deletes it by itself and goes on. If it is not, the message gives its SHA-256 and how to delete it.
 
+## Offline-Emulated FX6 6.02 Suites (Wave 18 Port — NOT YET TESTED ON HARDWARE)
+
+> **Status: `OFFLINE-EMULATED ONLY — not yet tested on physical hardware`.**
+> All suites below are **100% volatile RAM-only** (cleared by a 10s battery pull; zero flash, NVMe, raw-block, or `Backup_write` writes) and were ported from `SonyHax/FX6-Open-Gate-Research/open-gate-ram/` (`internal-raw/` and `doom/` are **strictly excluded**). Every address, guard, and patch word was verified byte-for-byte against unpacked FX6 `6.02` firmware and tested in Unicorn AArch64 + ARM/Thumb emulation.
+
+| `fx6_apply.py` Action | Step Library Pair | Description |
+|---|---|---|
+| `screen-v2` / `screen-v2-putback` | `S16v2` / `S17v2` (`lcd32_fx6_v2`) | 32-px aligned 3:2 LCD pillarbox `(96, 0, 1088, 720)` via `45/68` (fixes unaligned `(100, 0, 1080, 720)` jitter of `lcd32_fx6_v1`; all 30 guards). Reference `dsq_af_fx6_v1.json` (6 HAITA-free 1280px letterbox presets) also included. |
+| `playback` / `playback-putback` | `P29` / `P30` (`avdec32_fx6_v1`) | In-camera 3:2 playback (`3840×2560` & `1920×1280` → 4K pools `0x369`/`0x488`, 10-bit 5/4 EBC, `ycCompress=5`). Multi-page level 29/30 with per-page SHA-256 verification of all 7 `av-cam.bin` code pages + `CTR_EL0` check + cache maintenance. |
+| `apply-v2` / `putback-v2` | `D16`, `V5`/`V6` (`ogsq_fx6_v2`), `L19`, `V19`/`V20`, `L16` | Adds 25p/29.97p (`0x820`) alongside 23.98p (`0x8c0`) with 60Hz/50Hz `MULTI_REC` and 23 `av-cam.bin` 29.97p descriptors. **Fixes upstream bug:** restores dropped geometry V-offset sites `0xda655a` (`0x820`) & `0xda6572` (`0x8c0`). |
+| `sq60` / `sq60-putback` | `Q5`/`Q6`, `Q19`/`Q20` (`sq60_og_fx6_v1`) | S&Q 60→24p / 50→25p full-frame 3:2 (`1920×1280` via IMX510 col 2 `0x5020`). Zero overlap with 4K steps. |
+| `apply-42k-6slot` / `putback-42k-6slot` | `M6D16`/`M6D17`, `L5`, `M6L19`/`M6L20`, `M6L16`/`M6L17` | Native `4224×2784` XAVC-I 10-bit 4:2:2 MXF (Level 6.0, 6 DMM `0x3f1` slots, `1.1 MB` spare). Replaces `D16`/`L19`/`L16`. |
+| `apply-42k-5slot` / `putback-42k-5slot` | `M5D16`/`M5D17`, `L5`, `M5L19`/`M5L20`, `M5L16`/`M5L17` | Native `4224×2816` exact 3:2 XAVC-I 10-bit 4:2:2 MXF (Level 6.0, 5 DMM `0x3f1` slots). Replaces `D16`/`L19`/`L16`. |
+
+**Explicitly rejected / excluded:**
+- `internal-raw/` & `doom/`: excluded by safety policy (no raw NVMe/flash/block or persistent writes).
+- `sq36_38k_fx6_v1` / `sq36_42k_*_fx6_v1`: **rejected** — `libmpr.so` `0x613388` `h_patch` loads `[x29, #0x74]` and omits `StoredHeight`/`SampledHeight` stores + branch to `0x613354`.
+- `col11_60p_exp/`: excluded (experimental crop unlock outside this port).
+
 ## What is in here
 
 - `windows/`: the launchers, `setup.cmd`, and `tools/`:

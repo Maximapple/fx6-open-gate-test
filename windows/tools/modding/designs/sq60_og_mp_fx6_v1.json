@@ -1,0 +1,1604 @@
+{
+ "design": "sq60_og_mp_fx6_v1",
+ "build": "fx6_602",
+ "camera": "ILME-FX6 (FX6), firmware 6.02",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "ported_from": "SonyHax/FX6-Open-Gate-Research open-gate-ram/rates_sq60_fx6/sq60_og_fx6_v1.json (avcam_patches + libmpr_patches)",
+ "artifact_sha256": {
+  "av-cam.bin": "56684d830eab1e304868548746d8275188a925f9e4ab9354560180c31b4a93cf",
+  "libmpr.so": "f3c0e3c8c12415b7ec6225736f847a27ac320b761ef88c7c63a8616349df09a3"
+ },
+ "raster": [
+  1920,
+  1280
+ ],
+ "hd_descriptors": [
+  1,
+  7,
+  9,
+  11,
+  15,
+  16,
+  20,
+  22,
+  23,
+  24,
+  26,
+  27,
+  31,
+  32,
+  33,
+  42,
+  43,
+  44,
+  45,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113
+ ],
+ "patches": [
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3782dc",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37863c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37875c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37887c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x378abc",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x378b4c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x378d8c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x378eac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x378f3c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x378fcc",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3790ec",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37917c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3793bc",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37944c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3794dc",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3799ec",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x379a7c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x379b0c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x379b9c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37a13c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37a1cc",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37a25c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37a2ec",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37a37c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37a40c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37a49c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37a52c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37a5bc",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37a64c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37bd5c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37bdec",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37be7c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37bf0c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37bf9c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37c02c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37c0bc",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37c14c",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37c1dc",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ce22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ce54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ceac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38cec3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d422",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d454",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d4ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d4c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d622",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d654",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d6ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d6c3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d822",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d854",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d8ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d8c3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38dc22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38dc54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38dc72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38dcac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38dcc3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38dd22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38dd54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38dd72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ddac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ddc3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e122",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e154",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e1ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e1c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e322",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e354",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e3ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e3c3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e422",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e454",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e4ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e4c3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e522",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e554",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e5ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e5c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e722",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e754",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e7ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e7c3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e822",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e854",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e8ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38e8c3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ec22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ec54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ec72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ecac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ecc3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ed22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ed54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ed72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38edac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38edc3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ee22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ee54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38ee72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38eeac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38eec3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f722",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f754",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f772",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f7ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f7c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f822",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f854",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f872",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f8ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f8c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f922",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f954",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f972",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f9ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38f9c3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38fa22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38fa54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38fa72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38faac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38fac3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390422",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390454",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390472",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3904ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3904c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390522",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390554",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390572",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3905ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3905c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390622",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390654",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390672",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3906ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3906c3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390722",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390754",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390772",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3907ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3907c3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390822",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390854",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390872",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3908ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3908c3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390922",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390954",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390972",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3909ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3909c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390a22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390a54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390a72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390aac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390ac3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390b22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390b54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390b72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390bac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390bc3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390c22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390c54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390c72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390cac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390cc3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390d22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390d54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390d72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390dac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x390dc3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393622",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393654",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393672",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3936ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3936c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393722",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393754",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393772",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3937ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3937c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393822",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393854",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393872",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3938ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3938c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393922",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393954",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393972",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3939ac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3939c3",
+   "old": "2a",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393a22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393a54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393a72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393aac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393ac3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393b22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393b54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393b72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393bac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393bc3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393c22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393c54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393c72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393cac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393cc3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393d22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393d54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393d72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393dac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393dc3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393e22",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393e54",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393e72",
+   "old": "20",
+   "new": "80",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393eac",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393ec3",
+   "old": "29",
+   "new": "32",
+   "code": false
+  },
+  {
+   "binary": "libmpr.so",
+   "file_off": "0xcca036",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "libmpr.so",
+   "file_off": "0xcca066",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "libmpr.so",
+   "file_off": "0xcca10e",
+   "old": "3804",
+   "new": "0005",
+   "code": false
+  }
+ ]
+}

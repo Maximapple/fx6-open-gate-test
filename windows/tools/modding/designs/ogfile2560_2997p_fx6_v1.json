@@ -1,0 +1,182 @@
+{
+ "design": "ogfile2560_2997p_fx6_v1",
+ "build": "fx6_602",
+ "camera": "ILME-FX6 (FX6), firmware 6.02",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "ported_from": "SonyHax/FX6-Open-Gate-Research open-gate-ram/rates_sq60_fx6/ogsq_fx6_v2.json (avcam_2997p_patches)",
+ "artifact_sha256": {
+  "av-cam.bin": "56684d830eab1e304868548746d8275188a925f9e4ab9354560180c31b4a93cf",
+  "libmpr.so": "f3c0e3c8c12415b7ec6225736f847a27ac320b761ef88c7c63a8616349df09a3"
+ },
+ "avcam_2997p_descriptors": [
+  6,
+  14,
+  70,
+  79,
+  92,
+  102
+ ],
+ "patches": [
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x3785ac",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x378a2c",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37a9ac",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37aebc",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37b60c",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x37bbac",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d322",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d354",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38d372",
+   "old": "3004",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38db22",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38db54",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x38db72",
+   "old": "3004",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x391322",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x391354",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x391c22",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x391c54",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x391c72",
+   "old": "3004",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x392922",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x392954",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x392972",
+   "old": "3004",
+   "new": "0005",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393322",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393354",
+   "old": "7008",
+   "new": "000a",
+   "code": false
+  },
+  {
+   "binary": "av-cam.bin",
+   "file_off": "0x393372",
+   "old": "3004",
+   "new": "0005",
+   "code": false
+  }
+ ]
+}

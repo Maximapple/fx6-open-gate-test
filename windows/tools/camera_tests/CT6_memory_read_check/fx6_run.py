@@ -73,9 +73,44 @@ WRITE_STEPS = {
     # and set 0x01626dc3 = 0x18 (0x01626dc0 = 0x18000000).
     "F16": ("libJit_fx6_F16.so", "ef601564d85a8715b6f05ed234abcd3a5828b0b8504b2cbae06f5a77472e8a1c", "apply the E95-311 + electronic-lens distortion bypass words fx6_fix_e95_dist_v1 (2 words: suppress E95-311 at 0x00e4f278, bypass forced lens distortion warp at 0x01626dc0)"),
     "F17": ("libJit_fx6_F17.so", "92ea13187fe48167f3e4183a97e72c3f2a94026ba740dda28243629a91851e72", "put back the E95-311 + electronic-lens distortion bypass words fx6_fix_e95_dist_v1"),
+    # Wave 18 RAM-only suites ported from SonyHax/FX6-Open-Gate-Research/open-gate-ram/
+    # ALL OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+    "S16v2": ("libJit_fx6_S16v2.so", "4e6ecc39b49e7698be997388525029fae101ebf1811b66e5806beabf9226c6a5", "OFFLINE-EMULATED ONLY: apply lcd32_fx6_v2 (32-px aligned 96,0,1088,720 jitter fix via 45/68, 8 words, 30 guards)"),
+    "S17v2": ("libJit_fx6_S17v2.so", "69df00fabc23c3921d0ec80ff2f3734af33a85c4a174d3b90a784ed57ec34260", "OFFLINE-EMULATED ONLY: put back lcd32_fx6_v2"),
+    "P29":   ("libJit_fx6_P29.so",   "34f1fe5746b88514283b757683c3ccfbf35056077ab358f87cd18cba3517c38a", "OFFLINE-EMULATED ONLY: apply avdec32_fx6_v1 (in-camera 3:2 playback, 9 code sites / 7 SHA-256 pages + 1 data site)"),
+    "P30":   ("libJit_fx6_P30.so",   "855cd0f38443c362f0b6e28f608e9a2c613588485653f4306308fc38e168a51c", "OFFLINE-EMULATED ONLY: put back avdec32_fx6_v1"),
+    "V5":    ("libJit_fx6_V5.so",    "0042ae9eb70ec4d530841f8938555e40259c535d0b1439a4a324bb5660372f9b", "OFFLINE-EMULATED ONLY: apply ogsq_fx6_v2 (0x8c0 23.98p + 0x820 25p/29.97p, fixed geo V-offset sites, 60Hz/50Hz MULTI_REC)"),
+    "V6":    ("libJit_fx6_V6.so",    "0065eb3ab8721415cef0150011c320c299e6302be29588926ec58c2a1a4e765b", "OFFLINE-EMULATED ONLY: put back ogsq_fx6_v2"),
+    "V19":   ("libJit_fx6_V19.so",   "6e6d3d47fbdf4aa477566dd0af220360104bf596c04e9dda49bbbe841c6122b1", "OFFLINE-EMULATED ONLY: apply ogfile2560_2997p_fx6_v1 (23 av-cam.bin 29.97p XAVC-I/L descriptors; pair with L19)"),
+    "V20":   ("libJit_fx6_V20.so",   "ff636a408a37edfc78ae5ea6b162cb9f0441ee9fa9df4bf8c40aae9e95e2e057", "OFFLINE-EMULATED ONLY: put back ogfile2560_2997p_fx6_v1"),
+    "Q5":    ("libJit_fx6_Q5.so",    "514a43a4075b5ed9654898e96697f673591f295bed52bca40912d1a20ae893aa", "OFFLINE-EMULATED ONLY: apply sq60_og_fx6_v1 (S&Q 60->24p / 50->25p 1920x1280 sensor 0xae0 -> col 2 0x5020)"),
+    "Q6":    ("libJit_fx6_Q6.so",    "e81cc877be3fdf84b7e2ddb56b3c7bdfe019f5ee50fc712cedfb16ba8a6d0143", "OFFLINE-EMULATED ONLY: put back sq60_og_fx6_v1"),
+    "Q19":   ("libJit_fx6_Q19.so",   "97345a0e2487cd8f73963aa258d027f650fae6067399c9e0defbbee646319e87", "OFFLINE-EMULATED ONLY: apply sq60_og_mp_fx6_v1 (218 HD av-cam.bin sites + 3 libmpr.so HD rows for 1920x1280)"),
+    "Q20":   ("libJit_fx6_Q20.so",   "359f515dd549d89feb3eb9d491d077d46a926d78ddf159c63a46f68ee76df633", "OFFLINE-EMULATED ONLY: put back sq60_og_mp_fx6_v1"),
+    "M6D16": ("libJit_fx6_M6D16.so", "e5c2bebe8f1ed3e272cabc730d18d5ee182fea7b73b303d742b3e69b05079e71", "OFFLINE-EMULATED ONLY: apply dmm6slot_4224x2784_fx6_v1 (6-slot 4.2K DMM 0x3f1 re-carve, 11 words, 24 guards)"),
+    "M6D17": ("libJit_fx6_M6D17.so", "c3d47316b7763a5de23127c8941d926db28f9b262889c22c4de1896b4b1639eb", "OFFLINE-EMULATED ONLY: put back dmm6slot_4224x2784_fx6_v1"),
+    "M6L19": ("libJit_fx6_M6L19.so", "9517d32cb94f535fd7416183120272fa2ba0f7413c80210c3311702baf249df2", "OFFLINE-EMULATED ONLY: apply ogfile_4224x2784_6slot_xavci_fx6_v1 (4.2K XAVC-I MXF 99 av-cam + 7 libmpr sites, Level 6.0)"),
+    "M6L20": ("libJit_fx6_M6L20.so", "aaa01f7ef09a7b67272c22acaf62b66ae6d2c9dbda7eb1cee1e47de1cf71cc23", "OFFLINE-EMULATED ONLY: put back ogfile_4224x2784_6slot_xavci_fx6_v1"),
+    "M6L16": ("libJit_fx6_M6L16.so", "49b81d3706b0846b88e48a312985451c85da9aded579dbc9acea491f99eb9ca3", "OFFLINE-EMULATED ONLY: apply outsz_4224x2784_fx6_v1 (4224x2784 output size word)"),
+    "M6L17": ("libJit_fx6_M6L17.so", "fa8a54cc1b6bacfc20e50417e6fd001140b440526559e3ac6646040ac172076b", "OFFLINE-EMULATED ONLY: put back outsz_4224x2784_fx6_v1"),
+    "M5D16": ("libJit_fx6_M5D16.so", "0a9eae61fdb60cb758fd6a6f43441c67d125b8331faff422e73807d928feac6b", "OFFLINE-EMULATED ONLY: apply dmm5slot_4224x2816_fx6_v1 (5-slot 4.2K exact 3:2 DMM 0x3f1 re-carve, 12 words, 25 guards)"),
+    "M5D17": ("libJit_fx6_M5D17.so", "af0aeab031b1b2a5a9cf649a62600c90bcb17e0ea41f8503fb081535d733e34b", "OFFLINE-EMULATED ONLY: put back dmm5slot_4224x2816_fx6_v1"),
+    "M5L19": ("libJit_fx6_M5L19.so", "709ecac104e5e60f1b89f4215f10257038b17005dd7ade455071908b7e83f2b6", "OFFLINE-EMULATED ONLY: apply ogfile_4224x2816_5slot_xavci_fx6_v1 (4.2K exact 3:2 XAVC-I MXF 99 av-cam + 7 libmpr sites, Level 6.0)"),
+    "M5L20": ("libJit_fx6_M5L20.so", "77b3270a6e058b9d4192c305e39f6c104a8f738e191c3b66643ea08688e285d6", "OFFLINE-EMULATED ONLY: put back ogfile_4224x2816_5slot_xavci_fx6_v1"),
+    "M5L16": ("libJit_fx6_M5L16.so", "dd026dcca4ee9b7d11023e7abda277ae6a496d4310da78647e303391f43ac11d", "OFFLINE-EMULATED ONLY: apply outsz_4224x2816_fx6_v1 (4224x2816 output size word)"),
+    "M5L17": ("libJit_fx6_M5L17.so", "1f7a013d70374b168faff77ad724092cde14c5527f9045298ff709ef947c1ad6", "OFFLINE-EMULATED ONLY: put back outsz_4224x2816_fx6_v1"),
 }
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
-LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "D": 600, "R": 700, "F": 800}[k[0]] + int(k[1:]) for k in WRITE_STEPS})
+STEP_C_LEVEL = {
+    "D16": 16, "R16": 16, "D17": 17, "L5": 5, "L6": 6, "L16": 16, "L17": 17,
+    "L19": 19, "L20": 20, "N19": 19, "S16": 16, "S17": 17, "F16": 16, "F17": 17,
+    "S16v2": 16, "S17v2": 17, "P29": 29, "P30": 30,
+    "V5": 5, "V6": 6, "V19": 19, "V20": 20,
+    "Q5": 5, "Q6": 6, "Q19": 19, "Q20": 20,
+    "M6D16": 16, "M6D17": 17, "M6L19": 19, "M6L20": 20, "M6L16": 16, "M6L17": 17,
+    "M5D16": 16, "M5D17": 17, "M5L19": 19, "M5L20": 20, "M5L16": 16, "M5L17": 17,
+}
+LEVELS.update({k: 900 + i for i, k in enumerate(WRITE_STEPS)})
 # Lines every result carries on this camera and that mean nothing: the helper's file list names folders (/proc/driver/pcie/*, /log/cp), which
 # read as error -21, and log files longer than the copy's limit.
 BENIGN = re.compile(r"^!! (read failed -21|truncated at \d+ bytes)$")
@@ -112,7 +147,7 @@ def write_result(data):
     outcome = ("UNDO INCOMPLETE" if pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE") else "DONE" if pick("DONE: ") else "NOTHING TO DO" if pick("NOTHING TO DO") else
                "NOT DONE (everything put back)" if pick("NOT DONE: ") else "NOTHING WRITTEN" if any("nothing is written" in ln for ln in lines) else "UNKNOWN")
     problems = [ln for ln in lines if ln.startswith("!!") and not BENIGN.match(ln)]
-    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "header_ok": lines[0].startswith("readcheck 1 level %s" % WHICH[1:]),
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "header_ok": lines[0].startswith("readcheck 1 level %d" % STEP_C_LEVEL[WHICH]),
             "euid": "see the result", "sections": [ln for ln in lines if ln.startswith("== ")], "problems": len(problems),
             "complete": any(ln.startswith("== done") for ln in lines[-3:]),
             "s3": {"step": WHICH, "what": WRITE_STEPS[WHICH][2], "outcome": outcome, "ok": outcome in ("DONE", "NOTHING TO DO"),
@@ -303,8 +338,8 @@ def known_answer(session, camera):
 
 def run_helper(data):
     """What loading the uploaded bytes gives on a model FX6: the real AArch64 code in Unicorn if it is installed, else a canned text."""
-    if WHICH in WRITE_STEPS:                        # the write libraries are emulated by helper_fx6/emu_fx6_write.py; here only the session flow is simulated
-        text = "readcheck 1 level %s\neuid 0\n== level %s\nDONE: every site holds the target bytes (canned)\n== done, bytes written before this line: 0\n" % (WHICH[1:], WHICH[1:])
+    if WHICH in WRITE_STEPS:                        # the write libraries are emulated by helper_fx6/emu_fx6_write.py / emu_fx6_wave18.py; here only the session flow is simulated
+        text = "readcheck 1 level %d\neuid 0\n== level %d\nDONE: every site holds the target bytes (canned)\n== done, bytes written before this line: 0\n" % (STEP_C_LEVEL[WHICH], STEP_C_LEVEL[WHICH])
         return text.encode(), "canned"
     try:
         import emu_fx6

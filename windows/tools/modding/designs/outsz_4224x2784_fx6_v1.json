@@ -1,0 +1,30 @@
+{
+ "design": "outsz_4224x2784_fx6_v1",
+ "build": "fx6_602",
+ "camera": "ILME-FX6 (FX6), firmware 6.02",
+ "status": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware",
+ "kind": "ram_words",
+ "raster": [
+  4224,
+  2784
+ ],
+ "sites": [
+  {
+   "ram_address": "0x1626bb4",
+   "old": "000f7008",
+   "new": "8010e00a"
+  }
+ ],
+ "guards": [
+  {
+   "ram_address": "0x1626bac",
+   "bytes": "000f70083e040000",
+   "what": "size class 3, first entry and the raw write buffer id"
+  },
+  {
+   "ram_address": "0x1626bb8",
+   "bytes": "d9020000",
+   "what": "the output buffer's memory id"
+  }
+ ]
+}

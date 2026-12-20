@@ -81,7 +81,27 @@ import fx6_run  # noqa: E402
 FIRMWARE = fx6_run.FIRMWARE
 # The order is the one that ran on an FX6 (repo issue 2): memory first, the output size last. The earlier order (L5, L16, L19) put the
 # output size in before its planes and its encoder, which is what stopped clips being written in issue 1. The put back is the mirror.
-STEPS = {"apply": ("D16", "L5", "L19", "L16"), "putback": ("L17", "L20", "L6", "D17"), "screen": ("S16",), "screen-putback": ("S17",), "fix": ("F16",), "fix-putback": ("F17",)}
+STEPS = {
+    "apply": ("D16", "L5", "L19", "L16"),
+    "putback": ("L17", "L20", "L6", "D17"),
+    "screen": ("S16",),
+    "screen-putback": ("S17",),
+    "fix": ("F16",),
+    "fix-putback": ("F17",),
+    # Wave 18 RAM-only suites (OFFLINE-EMULATED ONLY — not yet tested on physical hardware)
+    "screen-v2": ("S16v2",),
+    "screen-v2-putback": ("S17v2",),
+    "playback": ("P29",),
+    "playback-putback": ("P30",),
+    "apply-v2": ("D16", "V5", "L19", "V19", "L16"),
+    "putback-v2": ("L17", "V20", "L20", "V6", "D17"),
+    "sq60": ("Q5", "Q19"),
+    "sq60-putback": ("Q20", "Q6"),
+    "apply-42k-6slot": ("M6D16", "L5", "M6L19", "M6L16"),
+    "putback-42k-6slot": ("M6L17", "M6L20", "L6", "M6D17"),
+    "apply-42k-5slot": ("M5D16", "L5", "M5L19", "M5L16"),
+    "putback-42k-5slot": ("M5L17", "M5L20", "L6", "M5D17"),
+}
 E95 = ("This step puts the sensor in its full-height mode. On FX6s that has brought up E95-311 (beeps, blinking record lamp, the code stays",
        "until power-off): on one camera at once (picture black until the next step), on another only after the last step or ~10 s into a recording.",
        "If you see it: carry on with the next step. Do NOT pull the battery. Please note when it appeared and which Rec Format was set.")
@@ -362,8 +382,8 @@ def main():
     if a.fix:
         steps = STEPS["fix"] + steps if a.what == "apply" else steps + STEPS["fix-putback"]
     with_screen = with_screen or a.what in ("screen", "screen-putback")
-    applying = a.what in ("apply", "screen", "fix")
-    closing = a.what in ("apply", "screen")
+    applying = a.what in ("apply", "screen", "fix", "screen-v2", "playback", "apply-v2", "sq60", "apply-42k-6slot", "apply-42k-5slot")
+    closing = a.what in ("apply", "screen", "screen-v2", "apply-v2", "apply-42k-6slot", "apply-42k-5slot")
     for k in steps:                                  # every library must be the pinned one before anything starts
         if k not in fx6_run.WRITE_STEPS:
             raise SystemExit("Step %s is not in this kit. Nothing was sent." % k)

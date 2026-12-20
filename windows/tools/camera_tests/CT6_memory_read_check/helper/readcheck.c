@@ -337,7 +337,7 @@ static void level1(void)
 
 /* ------------------------------------------------------------------ level 2: av-cam.bin in kernel memory, read-only */
 
-#if LEVEL == 2 || LEVEL == 3
+#if LEVEL == 2 || LEVEL == 3 || ((LEVEL == 29 || LEVEL == 30) && defined(AD_MULTIPAGE))
 struct sha { u32 h[8]; u8 block[64]; u64 len; u32 fill; };
 static const u32 K[64] = {
     0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
@@ -2698,6 +2698,261 @@ static void level19(void)
 #define AD_PAGE 0x1000UL
 #define AD_NC (sizeof ad_code / sizeof ad_code[0])
 #define AD_ND (sizeof ad_data / sizeof ad_data[0])
+#ifdef AD_MULTIPAGE
+#define AD_NP (sizeof ad_cpages / sizeof ad_cpages[0])
+_Static_assert(AD_NP >= 1 && AD_NP <= 16 && AD_NC >= 1 && AD_NC <= 16 && AD_ND >= 1 && AD_ND <= 16, "small tables");
+_Static_assert(AD_DATA_PAGE % AD_PAGE == 0, "whole data page");
+_Static_assert(AD_ALIGN >= AD_PAGE && (AD_ALIGN & (AD_ALIGN - 1)) == 0 && AD_KVA % AD_ALIGN == 0, "the alias rule");
+
+static void ad_putx(u64 v)
+{
+    u8 be[8]; int k = 0;
+    for (int i = 0; i < 8; i++) be[i] = (u8)(v >> (8 * (7 - i)));
+    while (k < 7 && !be[k]) k++;
+    puts_("0x"); puthex(be + k, (u64)(8 - k));
+}
+
+static int ad_eq(const u8 *a, const volatile u8 *b, u32 n)
+{
+    for (u32 i = 0; i < n; i++) if (a[i] != b[i]) return 0;
+    return 1;
+}
+
+__attribute__((noinline)) static int ad_kview(int fd, u64 phys, u8 *out, u32 len)
+{
+    return sc(NR_pread64, fd, (i64)out, (i64)len, (i64)phys, 0, 0) == (i64)len;
+}
+
+__attribute__((noinline)) static u64 ad_ctr(void)
+{
+    u64 v;
+    __asm__ volatile("mrs %0, ctr_el0" : "=r"(v));
+    return v;
+}
+
+__attribute__((noinline)) static i64 ad_map_code_at(int fd, u64 va, u64 page)
+{
+    i64 r = sc(NR_mmap, (i64)va, (i64)AD_PAGE, 3 /* PROT_READ | PROT_WRITE */, 0x11 /* MAP_SHARED | MAP_FIXED */, fd, (i64)((u64)AVCAM_PHYS + page));
+    return (r < 0 && r > -4096) ? -1 : r;
+}
+
+__attribute__((noinline)) static void ad_sync_mp(volatile u8 *const *pages)
+{
+    for (u64 i = 0; i < AD_NC; i++) {
+        u64 pi = ad_code[i].page_idx;
+        __asm__ volatile("dc cvau, %0" : : "r"(pages[pi] + (ad_code[i].off - ad_cpages[pi].page)) : "memory");
+    }
+    __asm__ volatile("dsb ish" : : : "memory");
+    for (u64 i = 0; i < AD_NC; i++) {
+        u64 pi = ad_code[i].page_idx;
+        __asm__ volatile("ic ivau, %0" : : "r"(pages[pi] + (ad_code[i].off - ad_cpages[pi].page)) : "memory");
+    }
+    __asm__ volatile("dsb ish" : : : "memory");
+    __asm__ volatile("isb" : : : "memory");
+}
+
+static u8 ad_kpage[AD_PAGE];
+static u8 ad_do_c[16], ad_do_d[16];
+
+static int ad_refuse(const char *tag, u64 off, const char *why)
+{
+    puts_("!! "); puts_(tag); puts_(" "); ad_putx(off); puts_(": "); puts_(why); puts_("; nothing is written\n");
+    return 0;
+}
+
+static u32 ad_w32(const u8 *b) { return (u32)b[0] | (u32)b[1] << 8 | (u32)b[2] << 16 | (u32)b[3] << 24; }
+
+static int ad_is_mp(const volatile u8 *mem, u64 page, int fd, u64 off, const u8 *bytes)
+{
+    u8 kv[4];
+    return ad_eq(bytes, mem + (off - page), 4) && ad_kview(fd, (u64)AVCAM_PHYS + off, kv, 4) && ad_eq(bytes, kv, 4);
+}
+
+static int ad_pass1_mp(volatile u8 *const *cpages, volatile u8 *data, int fd, u32 *n_todo)
+{
+    for (u64 i = 0; i < AD_NC; i++) {
+        const struct ad_csite *e = &ad_code[i];
+        ad_do_c[i] = 0;
+        if (!e->kind || e->len != 4 || (e->off & 3) || e->page_idx >= AD_NP) return ad_refuse("code", e->off, "invalid code site entry");
+        u64 pg = ad_cpages[e->page_idx].page;
+        if (e->off < pg || e->off + 4 > pg + AD_PAGE) return ad_refuse("code", e->off, "lies outside its page");
+        volatile u8 *mem = cpages[e->page_idx];
+        u8 kv[4];
+        if (!ad_kview(fd, (u64)AVCAM_PHYS + e->off, kv, 4)) return ad_refuse("code", e->off, "the kernel's own view cannot be read");
+        if (!ad_eq(kv, mem + (e->off - pg), 4)) return ad_refuse("code", e->off, "the kernel's own view differs from the mapping");
+        if (ad_eq(AD_FROM(e), mem + (e->off - pg), 4)) { ad_do_c[i] = 1; (*n_todo)++; puts_("code site "); ad_putx(e->off); puts_(": as expected\n"); }
+        else if (ad_eq(AD_TO(e), mem + (e->off - pg), 4)) { puts_("code site "); ad_putx(e->off); puts_(": already holds the target bytes\n"); }
+        else return ad_refuse("code", e->off, "holds neither set of bytes");
+    }
+    for (u64 p = 0; p < AD_NP; p++) {
+        u64 pg = ad_cpages[p].page;
+        volatile u8 *mem = cpages[p];
+        if (!ad_kview(fd, (u64)AVCAM_PHYS + pg, ad_kpage, AD_PAGE)) return ad_refuse("code", pg, "the kernel's own view of the page cannot be read");
+        for (u64 k = 0; k < AD_PAGE; k++)
+            if (mem[k] != ad_kpage[k]) return ad_refuse("code", pg + k, "the kernel's own view differs from the mapping");
+        /* Normalize every listed site on this page back to stock bytes before hashing all 4,096 bytes. */
+        for (u64 i = 0; i < AD_NC; i++) {
+            const struct ad_csite *e = &ad_code[i];
+            if (e->page_idx != p) continue;
+            for (u32 b = 0; b < 4; b++) ad_kpage[e->off - pg + b] = e->stock[b];
+        }
+        struct sha s; u8 dg[32];
+        sha_init(&s); sha_add(&s, ad_kpage, AD_PAGE); sha_end(&s, dg);
+        for (int k = 0; k < 32; k++)
+            if (dg[k] != ad_cpages[p].sha256[k]) return ad_refuse("code", pg, "page SHA-256 differs from the update file");
+        puts_("code page "); ad_putx(pg); puts_(": SHA-256 verified\n");
+    }
+    for (u64 i = 0; i < AD_ND; i++) {
+        const struct ad_site *e = &ad_data[i];
+        u8 kv[16];
+        ad_do_d[i] = 0;
+        if (e->len > 16 || e->off < AD_DATA_PAGE || e->off + e->len > AD_DATA_PAGE + AD_PAGE) return ad_refuse("data", e->off, "lies outside its page");
+        if (e->kind && (e->len != 4 || (e->off & 3))) return ad_refuse("data", e->off, "is not one aligned word");
+        if (!ad_kview(fd, (u64)AVCAM_PHYS + e->off, kv, e->len)) return ad_refuse("data", e->off, "the kernel's own view cannot be read");
+        if (!ad_eq(kv, data + (e->off - AD_DATA_PAGE), e->len)) return ad_refuse("data", e->off, "the kernel's own view differs from the mapping");
+        if (!e->kind) {
+            if (!ad_eq(e->stock, data + (e->off - AD_DATA_PAGE), e->len)) return ad_refuse("data", e->off, "is not as in the file");
+            continue;
+        }
+        if (ad_eq(AD_FROM(e), data + (e->off - AD_DATA_PAGE), 4)) { ad_do_d[i] = 1; (*n_todo)++; puts_("data site "); ad_putx(e->off); puts_(": as expected\n"); }
+        else if (ad_eq(AD_TO(e), data + (e->off - AD_DATA_PAGE), 4)) { puts_("data site "); ad_putx(e->off); puts_(": already holds the target bytes\n"); }
+        else return ad_refuse("data", e->off, "holds neither set of bytes");
+    }
+    return 1;
+}
+
+static int ad_write_code_mp(volatile u8 *const *cpages, int fd)
+{
+    for (u64 i = 0; i < AD_NC; i++) {
+        const struct ad_csite *e = &ad_code[i];
+        if (ad_do_c[i] != 1) continue;
+        ad_do_c[i] = 2;
+        u64 pg = ad_cpages[e->page_idx].page;
+        volatile u8 *mem = cpages[e->page_idx];
+        *(volatile u32 *)(mem + (e->off - pg)) = ad_w32(AD_TO(e));
+        if (!ad_is_mp(mem, pg, fd, e->off, AD_TO(e))) {
+            puts_("!! code site "); ad_putx(e->off); puts_(": the write is not seen both in the mapping and in the kernel's own view\n");
+            return 0;
+        }
+        puts_("code site "); ad_putx(e->off); puts_(": written and read back\n");
+    }
+    return 1;
+}
+
+static int ad_write_data_mp(volatile u8 *data, int fd)
+{
+    for (u64 i = 0; i < AD_ND; i++) {
+        const struct ad_site *e = &ad_data[i];
+        if (ad_do_d[i] != 1) continue;
+        ad_do_d[i] = 2;
+        *(volatile u32 *)(data + (e->off - AD_DATA_PAGE)) = ad_w32(AD_TO(e));
+        if (!ad_is_mp(data, AD_DATA_PAGE, fd, e->off, AD_TO(e))) {
+            puts_("!! data site "); ad_putx(e->off); puts_(": the write is not seen both in the mapping and in the kernel's own view\n");
+            return 0;
+        }
+        puts_("data site "); ad_putx(e->off); puts_(": written and read back\n");
+    }
+    return 1;
+}
+
+static int ad_undo_code_mp(volatile u8 *const *cpages, int fd)
+{
+    int ok = 1;
+    for (u64 i = 0; i < AD_NC; i++) {
+        const struct ad_csite *e = &ad_code[i];
+        if (ad_do_c[i] != 2) continue;
+        u64 pg = ad_cpages[e->page_idx].page;
+        volatile u8 *mem = cpages[e->page_idx];
+        *(volatile u32 *)(mem + (e->off - pg)) = ad_w32(AD_FROM(e));
+        if (ad_is_mp(mem, pg, fd, e->off, AD_FROM(e))) { puts_("undo code site "); ad_putx(e->off); puts_(": put back\n"); }
+        else { puts_("!! undo code site "); ad_putx(e->off); puts_(": NOT put back\n"); ok = 0; }
+    }
+    return ok;
+}
+
+static int ad_undo_data_mp(volatile u8 *data, int fd)
+{
+    int ok = 1;
+    for (u64 i = 0; i < AD_ND; i++) {
+        const struct ad_site *e = &ad_data[i];
+        if (ad_do_d[i] != 2) continue;
+        *(volatile u32 *)(data + (e->off - AD_DATA_PAGE)) = ad_w32(AD_FROM(e));
+        if (ad_is_mp(data, AD_DATA_PAGE, fd, e->off, AD_FROM(e))) { puts_("undo data site "); ad_putx(e->off); puts_(": put back\n"); }
+        else { puts_("!! undo data site "); ad_putx(e->off); puts_(": NOT put back\n"); ok = 0; }
+    }
+    return ok;
+}
+
+static void level29(void)
+{
+    i64 res[16];
+    volatile u8 *cpages[16];
+    for (u64 p = 0; p < AD_NP; p++) { res[p] = -1; cpages[p] = 0; }
+    puts_("== level " RC_STR(LEVEL) ": " AD_VERB " the av-cam.bin code and data sites of " AD_DESIGN "\n");
+    copy_file(TEST_ROOT "/proc/cpuinfo", 8192);
+    u64 ctr = ad_ctr();
+    u32 l1ip = (u32)(ctr >> 14) & 3;
+    puts_("CTR_EL0 "); ad_putx(ctr);
+    puts_(l1ip == 3 ? ": instruction cache PIPT\n" : l1ip == 2 ? ": instruction cache VIPT\n" : ": instruction cache neither PIPT nor VIPT\n");
+    if (l1ip < 2) { puts_("!! the instruction cache of this kind is not reached through another mapping; nothing is written\n"); return; }
+    i64 fd = sys_open(TEST_ROOT "/dev/mem", F_RDWR, 0);
+    if (fd < 0) { puts_("!! /dev/mem open failed "); putnum(fd); puts_("; nothing is written\n"); return; }
+    i64 d = -1;
+    for (u64 p = 0; p < AD_NP; p++) {
+        u64 pg = ad_cpages[p].page;
+        if (pg % AD_PAGE) { puts_("!! code page not aligned; nothing is written\n"); goto unmap; }
+        i64 r = sc(NR_mmap, 0, (i64)(AD_ALIGN + AD_PAGE), 0 /* PROT_NONE */, 0x22 /* MAP_PRIVATE | MAP_ANONYMOUS */, -1, 0);
+        if (r < 0 && r > -4096) { puts_("!! no address space for a code page; nothing is written\n"); goto unmap; }
+        res[p] = r;
+        u64 want = (AD_KVA + pg) & (AD_ALIGN - 1);
+        u64 va = (u64)r + ((want - (u64)r) & (AD_ALIGN - 1));
+        i64 c = ad_map_code_at((int)fd, va, pg);
+        if (c == -1 || (u64)c != va || (((u64)c ^ (AD_KVA + pg)) & (AD_ALIGN - 1))) {
+            puts_("!! a code page cannot be mapped at the kernel offset; nothing is written\n");
+            goto unmap;
+        }
+        cpages[p] = (volatile u8 *)c;
+    }
+    d = sys_mmap_rw((int)fd, AD_PAGE, (u64)AVCAM_PHYS + AD_DATA_PAGE);
+    if (d == -1) { puts_("!! the data page cannot be mapped; nothing is written\n"); goto unmap; }
+    puts_("av-cam.bin at physical "); ad_putx((u64)AVCAM_PHYS); puts_("; "); putnum((i64)AD_NP); puts_(" code page(s), data page "); ad_putx(AD_DATA_PAGE); puts_("\n");
+    {
+        u32 n_todo = 0;
+        int ok;
+        if (!ad_pass1_mp(cpages, (volatile u8 *)d, (int)fd, &n_todo)) goto unmap;
+        puts_("checks passed: every code page SHA-256 matches the file apart from the sites, every data guard is as in the file, "
+              "every site holds one of the two sets of bytes, and the kernel's own view equals the mappings\n");
+        ad_sync_mp(cpages);
+        puts_("cache maintenance at the code sites: allowed (run once before any write)\n");
+        if (!n_todo) { puts_("NOTHING TO DO: every site already holds the target bytes (" AD_VERB ")\n"); goto unmap; }
+#if LEVEL == 29
+        ok = ad_write_code_mp(cpages, (int)fd);
+        ad_sync_mp(cpages);
+        if (ok) {
+            puts_("instruction caches: the code sites cleaned and invalidated on every processor\n");
+            ok = ad_write_data_mp((volatile u8 *)d, (int)fd);
+        }
+#else
+        ok = ad_write_data_mp((volatile u8 *)d, (int)fd);
+        if (ok) {
+            ok = ad_write_code_mp(cpages, (int)fd);
+            ad_sync_mp(cpages);
+            if (ok) puts_("instruction caches: the code sites cleaned and invalidated on every processor\n");
+        }
+#endif
+        if (ok) { puts_("DONE: every site holds the target bytes (" AD_VERB ")\n"); goto unmap; }
+        ok = ad_undo_data_mp((volatile u8 *)d, (int)fd);
+        ok = ad_undo_code_mp(cpages, (int)fd) && ok;
+        ad_sync_mp(cpages);
+        puts_(!ok ? "UNDO INCOMPLETE: main-processor memory may be partly changed; cold boot the camera before anything else\n"
+                  : "NOT DONE: a step failed; every site this run touched was put back\n");
+    }
+unmap:
+    if (d != -1) sys_munmap((void *)d, AD_PAGE);
+    for (u64 p = 0; p < AD_NP; p++) if (res[p] != -1) sys_munmap((void *)res[p], AD_ALIGN + AD_PAGE);
+    sys_close((int)fd);
+}
+#else
 _Static_assert(AD_NC >= 1 && AD_NC <= 16 && AD_ND >= 1 && AD_ND <= 16, "small tables");
 _Static_assert(AD_CODE_PAGE % AD_PAGE == 0 && AD_DATA_PAGE % AD_PAGE == 0 && AD_CODE_PAGE != AD_DATA_PAGE, "two whole pages");
 _Static_assert(AD_ALIGN >= AD_PAGE && (AD_ALIGN & (AD_ALIGN - 1)) == 0 && AD_KVA % AD_ALIGN == 0, "the alias rule");
@@ -2899,6 +3154,7 @@ static void level29(void)
     sys_munmap((void *)res, AD_ALIGN + AD_PAGE);           /* the code page's mapping goes with the reservation */
     sys_close((int)fd);
 }
+#endif
 #endif
 
 /* ------------------------------------------------------------------ levels 23 to 25: sites in copies of the codec firmware, main processor */
